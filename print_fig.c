@@ -6,13 +6,13 @@
 /*   By: okruhlia <okruhlia@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 21:56:49 by okruhlia          #+#    #+#             */
-/*   Updated: 2025/10/21 22:20:55 by okruhlia         ###   ########.fr       */
+/*   Updated: 2025/10/23 21:05:14 by okruhlia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf_lib.h"
+#include "ft_printf.h"
 
-char	*ft_uinttostr(size_t fig, unsigned int division)
+char	*ft_uinttostr(unsigned long long fig, unsigned int division)
 {
 	char			*res;
 	size_t			len;
@@ -37,7 +37,7 @@ char	*ft_uinttostr(size_t fig, unsigned int division)
 	return (res);
 }
 
-unsigned int	ft_unilen(size_t fig, unsigned int division)
+unsigned int	ft_unilen(unsigned long long fig, unsigned int division)
 {
 	unsigned int	len;
 
@@ -66,7 +66,7 @@ void	str_to_upper(char *str)
 	}
 }
 
-size_t	print_fig(long fig, unsigned int division, char spec)
+size_t	print_fig(long long fig, unsigned int division, char spec)
 {
 	size_t	count;
 	char	*str;
@@ -76,21 +76,19 @@ size_t	print_fig(long fig, unsigned int division, char spec)
 	{
 		write(1, "-", 1);
 		fig = -fig;
-		str = ft_uinttostr((size_t)fig, division);
-		count += 1 + print_str(str);
-		return (count);
+		count++;
 	}
-	else
+	str = ft_uinttostr(fig, division);
+	if (!str)
+		return (count);
+	if (spec == 'X')
+		str_to_upper(str);
+	if (spec == 'p')
 	{
-		str = ft_uinttostr((size_t)fig, division);
-		if (spec == 'X')
-			str_to_upper(str);
-		if (spec == 'p')
-		{
-			write(1, "0x", 2);
-			count += 2;
-		}
-		count += print_str(str);
-		return (count);
+		write(1, "0x", 2);
+		count += 2;
 	}
+	count += print_str(str);
+	free(str);
+	return (count);
 }

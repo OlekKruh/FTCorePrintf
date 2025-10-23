@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf_lib.h"
+#include "ft_printf.h"
 
 size_t	print_select(char spec, va_list ap);
 
@@ -49,10 +49,14 @@ size_t	print_select(const char spec, va_list ap)
 		count += print_char(va_arg(ap, int));
 	else if (spec == 's')
 		count += print_str(va_arg(ap, char *));
-	else if (spec == 'p' || spec == 'x' || spec == 'X')
-		count += print_fig(va_arg(ap, size_t), 16, spec);
-	else if (spec == 'd' || spec == 'i' || spec == 'u')
+	else if (spec == 'p')
+		count += print_fig((unsigned long long)va_arg(ap, void *), 16, spec);
+	else if (spec == 'x' || spec == 'X')
+		count += print_fig(va_arg(ap, unsigned int), 16, spec);
+	else if (spec == 'd' || spec == 'i')
 		count += print_fig(va_arg(ap, int), 10, spec);
+	else if (spec == 'u')
+		count += print_fig(va_arg(ap, unsigned int), 10, spec);
 	else if (spec == '%')
 		count += write(1, "%", 1);
 	else
