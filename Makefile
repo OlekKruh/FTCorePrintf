@@ -1,7 +1,7 @@
 NAME = libftprintf.a
 TEST_NAME = unit_tests
 
-CC = gcc
+CC = cc
 CFLAGS = -Wall -Wextra -Werror
 AR = ar rcs
 RM = rm -f

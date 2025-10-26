@@ -6,11 +6,13 @@
 /*   By: okruhlia <okruhlia@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 21:56:49 by okruhlia          #+#    #+#             */
-/*   Updated: 2025/10/23 21:05:14 by okruhlia         ###   ########.fr       */
+/*   Updated: 2025/10/26 18:45:58 by okruhlia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
+size_t	print_null_pointer_representation(void);
 
 char	*ft_uinttostr(unsigned long long fig, unsigned int division)
 {
@@ -78,17 +80,25 @@ size_t	print_fig(long long fig, unsigned int division, char spec)
 		fig = -fig;
 		count++;
 	}
+	if (spec == 'p' && !fig)
+		return (count + print_null_pointer_representation());
 	str = ft_uinttostr(fig, division);
 	if (!str)
 		return (count);
 	if (spec == 'X')
 		str_to_upper(str);
 	if (spec == 'p')
-	{
-		write(1, "0x", 2);
-		count += 2;
-	}
+		count += write(1, "0x", 2);
 	count += print_str(str);
 	free(str);
 	return (count);
+}
+
+size_t	print_null_pointer_representation(void)
+{
+#ifdef __linux__
+	return write(1, "(nil)", 5);
+#else
+	return write(1, "0x0", 3);
+#endif
 }

@@ -225,6 +225,7 @@ void	output_pointer_extended(void)
 {
 	void *ptrs[] = {
 			NULL,
+			(void *)0,
 			(void *)0x1,
 			(void *)0x7FFFFFFFFFFF,
 			(void *)0xDEADBEEF,

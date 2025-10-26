@@ -14,6 +14,7 @@ build.ninja
 
 # Compiled binaries and libraries
 *.a
+*.o
 *.so
 test_runner
 
